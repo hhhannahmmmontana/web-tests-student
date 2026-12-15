@@ -31,26 +31,26 @@ test('Вход через API', async ({ authedPage }) => {
 });
 
 test('Регистрация', async ({ page }) => {
-  const mainPage = new MainPage(page);
-  const loginPopup = new LoginPopupPage(page);
-  const registrationPage = new RegistrationPage(page);
-  const profilePage = new ProfilePage(page);
-  const email = `qa-${randomUUID()}@example.com`;
+    const mainPage = new MainPage(page);
+    const loginPopup = new LoginPopupPage(page);
+    const registrationPage = new RegistrationPage(page);
+    const profilePage = new ProfilePage(page);
+    const email = `qa-${randomUUID()}@example.com`;
 
-  await mainPage.open();
-  await mainPage.openLogin();
-  await loginPopup.openRegistration();
-  await expect(page).toHaveURL(/\/auth\/register\/?$/);
-  await registrationPage.register({
-    firstName: 'Test',
-    lastName: 'User',
-    email,
-    password: 'Testboard123A!',
-    birthdate: '1990-01-01',
-  });
+    await mainPage.open();
+    await mainPage.openLogin();
+    await loginPopup.openRegistration();
+    await expect(page).toHaveURL(/\/auth\/register\/?$/);
+    await registrationPage.register({
+      firstName: 'Test',
+      lastName: 'User',
+      email,
+      password: 'Testboard123A!',
+      birthdate: '1990-01-01',
+    });
 
-  await expect(page).toHaveURL(new URL('/', baseURL).href);
-  await mainPage.openProfile();
-  await expect(page).toHaveURL(/\/my\/profile\/?$/);
-  await expect(profilePage.email(email)).toBeVisible();
+    await expect(page).toHaveURL(new URL('/', baseURL).href);
+    await mainPage.openProfile();
+    await expect(page).toHaveURL(/\/my\/profile\/?$/);
+    await expect(profilePage.email(email)).toBeVisible();
 });
