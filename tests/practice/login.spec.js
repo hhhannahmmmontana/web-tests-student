@@ -6,7 +6,7 @@ import { LoginPopupPage } from '../../pages/loginPopupPage.js';
 import { ProfilePage } from '../../pages/profilePage.js';
 import { RegistrationPage } from '../../pages/registrationPage.js';
 
-test('Пустая форма', async ({ page }) => {
+test('A1: Пустая форма', async ({ page }) => {
     const mainPage = new MainPage(page);
     const loginPopup = new LoginPopupPage(page);
 
@@ -18,7 +18,7 @@ test('Пустая форма', async ({ page }) => {
     await expect(loginPopup.passwordError).toHaveText('Пароль обязателен');
 });
 
-test('Вход через API', async ({ authedPage }) => {
+test('A2: Вход через API', async ({ authedPage }) => {
     const mainPage = new MainPage(authedPage);
     const profilePage = new ProfilePage(authedPage);
     const { email } = loadCredentials();
@@ -30,7 +30,7 @@ test('Вход через API', async ({ authedPage }) => {
     await expect(profilePage.email(email)).toBeVisible();
 });
 
-test('Регистрация', async ({ page }) => {
+test('A3: Регистрация', async ({ page }) => {
     const mainPage = new MainPage(page);
     const loginPopup = new LoginPopupPage(page);
     const registrationPage = new RegistrationPage(page);
