@@ -15,6 +15,10 @@ export class AdvertisementPage extends BasePage {
         await super.open(`/advertisements/${id}`);
     }
 
+    async openById(id) {
+        await this.open(id);
+    }
+
     async toggleFavorite() {
         await this.favoriteButton.click();
     }

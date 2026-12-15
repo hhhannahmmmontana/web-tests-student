@@ -1,16 +1,18 @@
 import { createReadStream } from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const defaultPhotoPath = fileURLToPath(new URL('../assets/test-photo.png', import.meta.url));
 
 export async function createAdvertisement(request, auth, {
-    title,
+    title = `RV-${randomUUID()}`,
     description,
-    price = 100,
+    price = 5000,
     quantity = 1,
     photoPath = defaultPhotoPath,
-}) {
-    if (!auth?.token || !auth?.user?.id || !title || !description) {
+} = {}) {
+    const finalDescription = description ?? `Recently viewed test advertisement ${title}`;
+    if (!auth?.token || !auth?.user?.id || !title || !finalDescription) {
         throw new Error('Для создания объявления нужны token, user.id, title и description');
     }
 
@@ -18,7 +20,7 @@ export async function createAdvertisement(request, auth, {
         headers: { Authorization: `Bearer ${auth.token}` },
         multipart: {
             title,
-            description,
+            description: finalDescription,
             price: String(price),
             quantity: String(quantity),
             photos: createReadStream(photoPath),
